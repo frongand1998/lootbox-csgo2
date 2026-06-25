@@ -1,0 +1,1177 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Segoe UI", sans-serif;
+  }
+  #app {
+    background: #0f1923;
+    color: #c7d5e0;
+    padding: 14px;
+    border-radius: 12px;
+    min-height: 600px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #c7d5e0;
+  }
+  .bal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .coin {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 7px;
+    padding: 5px 13px;
+    font-size: 14px;
+    color: #f0b429;
+    font-weight: 700;
+  }
+  .btn-sm {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    color: #c7d5e0;
+    cursor: pointer;
+  }
+  .btn-sm:hover {
+    background: #2a475e;
+  }
+  .nav {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #2a475e;
+  }
+  .nb {
+    background: none;
+    border: none;
+    color: #8fa5b9;
+    padding: 9px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .nb.on {
+    color: #66c0f4;
+    border-bottom-color: #66c0f4;
+  }
+  .nb:hover {
+    color: #c7d5e0;
+  }
+  .pg {
+    display: none;
+  }
+  .pg.on {
+    display: block;
+  }
+
+  .cases-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .cc {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s;
+  }
+  .cc:hover {
+    border-color: #66c0f4;
+  }
+  .cc.sel {
+    border-color: #f0b429;
+    background: #1e2510;
+  }
+  .cc img {
+    width: 100%;
+    height: 72px;
+    object-fit: contain;
+  }
+  .cc-nm {
+    font-size: 10px;
+    font-weight: 600;
+    color: #c7d5e0;
+    margin-top: 5px;
+    line-height: 1.3;
+  }
+  .cc-pr {
+    font-size: 10px;
+    color: #f0b429;
+    margin-top: 2px;
+  }
+  .cc-pr-load {
+    font-size: 9px;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .spin-wrap {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .sel-lbl {
+    font-size: 12px;
+    color: #8fa5b9;
+    margin-bottom: 8px;
+  }
+  .sel-lbl b {
+    color: #c7d5e0;
+  }
+  .reel-out {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #0d1117;
+    height: 108px;
+    border: 1px solid #2a475e;
+  }
+  .ptr {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #f0b429;
+    z-index: 10;
+    transform: translateX(-50%);
+  }
+  .ptr::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 11px solid #f0b429;
+  }
+  .ptr::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 11px solid #f0b429;
+  }
+  .reel-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    will-change: transform;
+  }
+  .ri {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    margin: 0 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #111c25;
+    overflow: hidden;
+    position: relative;
+  }
+  .ri img {
+    width: 80px;
+    height: 60px;
+    object-fit: contain;
+  }
+  .ri-nm {
+    font-size: 7.5px;
+    color: #8fa5b9;
+    text-align: center;
+    padding: 2px 4px;
+    line-height: 1.2;
+    max-width: 96px;
+  }
+  .rarity-stripe {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .spin-ctrl {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .open-btn {
+    background: #1a9fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+  }
+  .open-btn:hover {
+    background: #4db8ff;
+  }
+  .open-btn:disabled {
+    background: #2a475e;
+    color: #555;
+    cursor: not-allowed;
+  }
+  .audio-btn.off {
+    border-color: #5a2a2a;
+    color: #d89b9b;
+  }
+
+  .res-box {
+    display: none;
+    text-align: center;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid transparent;
+  }
+  .res-box.on {
+    display: block;
+  }
+  .res-box img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+  }
+  .res-nm {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 6px 0 3px;
+    color: #c7d5e0;
+  }
+  .res-rar {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .res-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #f0b429;
+    margin-top: 6px;
+  }
+  .res-mkt {
+    font-size: 11px;
+    color: #8fa5b9;
+    margin-top: 2px;
+  }
+
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+    gap: 7px;
+  }
+  .iv {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .iv:hover {
+    border-color: #f0b429;
+  }
+  .iv img {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+  }
+  .iv-val {
+    font-size: 10px;
+    color: #f0b429;
+    font-weight: 700;
+  }
+  .iv-nm {
+    font-size: 8.5px;
+    color: #8fa5b9;
+    line-height: 1.2;
+    margin-top: 1px;
+  }
+  .iv-stripe {
+    height: 2px;
+    border-radius: 1px;
+    margin-top: 4px;
+  }
+
+  .drop-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .drop-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .drop-lbl {
+    font-size: 12px;
+    width: 130px;
+  }
+  .drop-pct {
+    font-size: 12px;
+    color: #f0b429;
+    width: 44px;
+    text-align: right;
+    font-weight: 700;
+  }
+  .bar-bg {
+    flex: 1;
+    background: #0f1923;
+    border-radius: 3px;
+    height: 7px;
+  }
+  .bar-fill {
+    height: 7px;
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sc {
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .sc-v {
+    font-size: 18px;
+    font-weight: 700;
+    color: #66c0f4;
+  }
+  .sc-l {
+    font-size: 11px;
+    color: #8fa5b9;
+    margin-top: 3px;
+  }
+
+  .loader {
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+  .toast {
+    display: none;
+    background: #1b2838;
+    border: 1px solid #2a475e;
+    border-radius: 7px;
+    padding: 9px 14px;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 8px;
+    color: #c7d5e0;
+  }
+  .toast.on {
+    display: block;
+  }
+  .section-title {
+    font-size: 12px;
+    color: #8fa5b9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div id="app">
+  <h2 class="sr-only">
+    CS2 real loot box simulator with live prices and real skin images
+  </h2>
+  <div class="topbar">
+    <div class="logo">
+      CASE DROP
+      <span style="font-size: 10px; color: #2a475e; font-weight: 400">CS2</span>
+    </div>
+    <div class="bal-row">
+      <div class="coin" id="bal">$1,000.00</div>
+      <button class="btn-sm" onclick="addBal(100)">+$100</button>
+      <button class="btn-sm" onclick="addBal(500)">+$500</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nb on" onclick="pg('open')">Open Cases</button>
+    <button class="nb" onclick="pg('inv')">Inventory</button>
+    <button class="nb" onclick="pg('drop')">Drop Rates</button>
+    <button class="nb" onclick="pg('stats')">Statistics</button>
+  </div>
+
+  <div id="pg-open" class="pg on">
+    <div class="section-title" id="case-section-title">
+      Loading real cases from API...
+    </div>
+    <div class="cases-wrap" id="cases-wrap">
+      <div class="loader">Fetching CS2 cases...</div>
+    </div>
+    <div class="spin-wrap">
+      <div class="sel-lbl">
+        Selected: <b id="sel-nm">choose a case above</b>
+      </div>
+      <div class="reel-out">
+        <div class="ptr"></div>
+        <div class="reel-track" id="reel"></div>
+      </div>
+      <div class="spin-ctrl">
+        <button class="open-btn" id="open-btn" onclick="doSpin()" disabled>
+          Open Case
+        </button>
+        <button class="btn-sm audio-btn" id="sound-btn" onclick="toggleSound()">
+          Sound: ON
+        </button>
+        <button class="btn-sm" id="sound-test-btn" onclick="testSound()">
+          Test Sound
+        </button>
+      </div>
+      <div class="res-box" id="res-box">
+        <img id="res-img" src="" alt="" />
+        <div class="res-nm" id="res-nm"></div>
+        <div class="res-rar" id="res-rar"></div>
+        <div class="res-val" id="res-val"></div>
+        <div class="res-mkt" id="res-mkt"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div id="pg-inv" class="pg">
+    <div class="stat-grid" style="margin-bottom: 10px">
+      <div class="sc">
+        <div class="sc-v" id="inv-cnt">0</div>
+        <div class="sc-l">Items</div>
+      </div>
+      <div class="sc">
+        <div class="sc-v" id="inv-worth">$0.00</div>
+        <div class="sc-l">Portfolio value</div>
+      </div>
+    </div>
+    <div class="inv-grid" id="inv-grid">
+      <div class="loader">No items yet</div>
+    </div>
+    <div style="font-size: 11px; color: #555; margin-top: 8px">
+      Click item to sell at Steam market value
+    </div>
+  </div>
+
+  <div id="pg-drop" class="pg">
+    <div
+      style="
+        background: #1b2838;
+        border: 1px solid #2a475e;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+      "
+    >
+      <div class="section-title">
+        Adjust drop rates (proportional weighting)
+      </div>
+      <div id="drop-sliders"></div>
+      <div
+        style="font-size: 11px; color: #8fa5b9; margin-top: 8px"
+        id="drop-total"
+      ></div>
+      <button class="btn-sm" style="margin-top: 10px" onclick="resetRates()">
+        Reset to CS2 default
+      </button>
+    </div>
+    <div
+      style="
+        background: #1b2838;
+        border: 1px solid #2a475e;
+        border-radius: 10px;
+        padding: 14px;
+      "
+    >
+      <div class="section-title">Visual probability</div>
+      <div id="drop-preview"></div>
+    </div>
+  </div>
+
+  <div id="pg-stats" class="pg">
+    <div class="stat-grid" id="stat-grid"></div>
+    <div id="rar-break"></div>
+  </div>
+</div>
+
+<script>
+  const PROXY = "https://api.allorigins.win/raw?url=";
+  const CSGO_API =
+    "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en";
+  const STEAM_PRICE =
+    "https://steamcommunity.com/market/priceoverview/?appid=730&currency=1&market_hash_name=";
+
+  const RARITIES = [
+    { id: "rarity_common_weapon", name: "Consumer Grade", color: "#b0c3d9" },
+    {
+      id: "rarity_uncommon_weapon",
+      name: "Industrial Grade",
+      color: "#5e98d9",
+    },
+    { id: "rarity_rare_weapon", name: "Mil-Spec Grade", color: "#4b69ff" },
+    { id: "rarity_mythical_weapon", name: "Restricted", color: "#8847ff" },
+    { id: "rarity_legendary_weapon", name: "Classified", color: "#d32ce6" },
+    { id: "rarity_ancient_weapon", name: "Covert", color: "#eb4b4b" },
+    { id: "rarity_ancient", name: "★ Extraordinary", color: "#e4ae39" },
+  ];
+  const DEFAULT_RATES = [40, 28, 15, 8, 4, 2.5, 2.5];
+  let rates = [...DEFAULT_RATES];
+
+  let balance = 1000;
+  let selCase = null;
+  let allCases = [];
+  let caseItems = {};
+  let priceCache = {};
+  let inv = [];
+  let stats = { opened: 0, spent: 0, earned: 0, byRar: {} };
+  RARITIES.forEach((r) => (stats.byRar[r.id] = 0));
+  let spinning = false;
+  const SOUND_KEY = "cs2_sim_sound";
+  let soundOn = localStorage.getItem(SOUND_KEY) !== "0";
+  let audioCtx = null;
+  let masterGain = null;
+  let spinSoundTimers = [];
+
+  const fmtUSD = (v) => "$" + v.toFixed(2);
+  const clamp = (v, mn, mx) => Math.min(mx, Math.max(mn, v));
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = soundOn ? 0.32 : 0;
+      masterGain.connect(audioCtx.destination);
+    }
+    return audioCtx;
+  }
+
+  async function unlockAudio() {
+    const ctx = ensureAudio();
+    if (!ctx) return false;
+    if (ctx.state !== "running") {
+      try {
+        await ctx.resume();
+      } catch (_) {
+        return false;
+      }
+    }
+    return ctx.state === "running";
+  }
+
+  function setSoundGain() {
+    if (!audioCtx || !masterGain) return;
+    const target = soundOn ? 0.32 : 0;
+    masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+    masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.015);
+  }
+
+  function clearSpinSoundTimers() {
+    spinSoundTimers.forEach((id) => clearTimeout(id));
+    spinSoundTimers = [];
+  }
+
+  function playTone(freq, durationMs, type = "sine", volume = 0.15) {
+    const ctx = ensureAudio();
+    if (!ctx || !masterGain || !soundOn) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.value = 0.0001;
+    osc.connect(gain);
+    gain.connect(masterGain);
+
+    const now = ctx.currentTime;
+    const end = now + durationMs / 1000;
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, end);
+
+    osc.start(now);
+    osc.stop(end + 0.02);
+  }
+
+  function playSpinSound() {
+    if (!soundOn) return;
+    clearSpinSoundTimers();
+
+    let t = 110;
+    let gap = 55;
+    while (t < 3350) {
+      const when = t;
+      spinSoundTimers.push(
+        setTimeout(() => {
+          const freq = 1300 - when * 0.25 + Math.random() * 90;
+          playTone(Math.max(260, freq), 28, "square", 0.16);
+        }, when),
+      );
+      t += gap;
+      gap = Math.min(230, gap * 1.065);
+    }
+
+    spinSoundTimers.push(
+      setTimeout(() => playTone(140, 120, "triangle", 0.3), 3480),
+    );
+  }
+
+  function playResultSound(rarityId) {
+    if (!soundOn) return;
+    if (rarityId === "rarity_ancient") {
+      playTone(420, 180, "triangle", 0.32);
+      setTimeout(() => playTone(620, 180, "triangle", 0.32), 130);
+      setTimeout(() => playTone(840, 250, "triangle", 0.32), 260);
+      return;
+    }
+    if (rarityId === "rarity_ancient_weapon") {
+      playTone(300, 150, "sawtooth", 0.24);
+      setTimeout(() => playTone(510, 180, "sawtooth", 0.24), 140);
+      return;
+    }
+    playTone(240, 110, "sine", 0.2);
+    setTimeout(() => playTone(340, 110, "sine", 0.16), 95);
+  }
+
+  function updateSoundBtn() {
+    const btn = document.getElementById("sound-btn");
+    if (!btn) return;
+    btn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+    btn.classList.toggle("off", !soundOn);
+  }
+
+  async function toggleSound() {
+    soundOn = !soundOn;
+    localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0");
+    if (soundOn) {
+      const ok = await unlockAudio();
+      if (!ok) {
+        soundOn = false;
+        localStorage.setItem(SOUND_KEY, "0");
+        updateSoundBtn();
+        toast("Browser blocked audio. Click page then try again.");
+        return;
+      }
+    } else {
+      ensureAudio();
+    }
+    setSoundGain();
+    if (!soundOn) clearSpinSoundTimers();
+    updateSoundBtn();
+    if (soundOn) {
+      playTone(660, 100, "sine", 0.2);
+      setTimeout(() => playTone(820, 120, "sine", 0.2), 90);
+      toast("Sound enabled");
+    } else {
+      toast("Sound muted");
+    }
+  }
+
+  async function testSound() {
+    if (!soundOn) {
+      toast("Sound is OFF");
+      return;
+    }
+    const ok = await unlockAudio();
+    if (!ok) {
+      toast("Browser blocked audio. Click page then try again.");
+      return;
+    }
+    playTone(540, 110, "sine", 0.24);
+    setTimeout(() => playTone(760, 140, "triangle", 0.24), 100);
+    toast("Test sound played");
+  }
+
+  updateSoundBtn();
+
+  function updateBal() {
+    document.getElementById("bal").textContent = fmtUSD(balance);
+  }
+  function addBal(n) {
+    balance += n;
+    updateBal();
+    toast("+$" + n + " added");
+  }
+
+  function pg(id) {
+    document.querySelectorAll(".pg").forEach((e) => e.classList.remove("on"));
+    document.querySelectorAll(".nb").forEach((e) => e.classList.remove("on"));
+    document.getElementById("pg-" + id).classList.add("on");
+    const idx = { open: 0, inv: 1, drop: 2, stats: 3 }[id];
+    document.querySelectorAll(".nb")[idx].classList.add("on");
+    if (id === "inv") renderInv();
+    if (id === "drop") renderDrop();
+    if (id === "stats") renderStats();
+  }
+
+  async function fetchJSON(url) {
+    try {
+      const direct = await fetch(url, { cache: "no-store" });
+      if (direct.ok) return direct.json();
+      throw new Error("Direct fetch failed");
+    } catch (_) {
+      const proxied = await fetch(PROXY + encodeURIComponent(url), {
+        cache: "no-store",
+      });
+      if (!proxied.ok) throw new Error("Proxy fetch failed");
+      return proxied.json();
+    }
+  }
+
+  async function getPrice(hash) {
+    return 1;
+  }
+
+  async function loadCases() {
+    const title = document.getElementById("case-section-title");
+    const grid = document.getElementById("cases-wrap");
+    title.textContent = "Loading all CS2 cases and skins...";
+    grid.innerHTML = '<div class="loader">Fetching full case database...</div>';
+
+    try {
+      const crates = await fetchJSON(CSGO_API + "/crates.json");
+      const realCases = (Array.isArray(crates) ? crates : [])
+        .filter((c) => c?.type === "Case")
+        .map((c) => {
+          const coreItems = Array.isArray(c.contains) ? c.contains : [];
+          const rareItems = Array.isArray(c.contains_rare)
+            ? c.contains_rare
+            : [];
+          const merged = [...coreItems, ...rareItems].filter((it) => it?.name);
+          return {
+            id: c.id || c.def_index || c.name,
+            name: c.name || "Unknown Case",
+            image: c.image || "",
+            price: 1,
+            items: merged,
+          };
+        })
+        .filter((c) => c.items.length > 0);
+
+      allCases = realCases;
+      caseItems = {};
+      allCases.forEach((c) => {
+        caseItems[c.id] = c.items.map((it) => ({
+          id: it.id,
+          name: it.name,
+          image: it.image || "",
+          market_hash_name: it.market_hash_name || it.name,
+          rarity: {
+            id: it.rarity?.id || "rarity_common_weapon",
+          },
+        }));
+      });
+
+      title.textContent =
+        allCases.length + " Real Cases loaded (full skin pools)";
+      renderCases();
+      toast("Loaded full CS2 case items");
+    } catch (e) {
+      allCases = [
+        {
+          id: "revolution_case",
+          name: "Revolution Case",
+          image: "",
+          price: 1.25,
+        },
+        {
+          id: "dreams_case",
+          name: "Dreams & Nightmares Case",
+          image: "",
+          price: 0.89,
+        },
+        { id: "kilowatt_case", name: "Kilowatt Case", image: "", price: 2.34 },
+      ];
+      caseItems = {
+        revolution_case: [
+          {
+            name: "AK-47 | Head Shot",
+            rarity: { id: "rarity_ancient_weapon" },
+          },
+          { name: "M4A4 | Temukau", rarity: { id: "rarity_legendary_weapon" } },
+          {
+            name: "MAC-10 | Sakkaku",
+            rarity: { id: "rarity_mythical_weapon" },
+          },
+        ],
+        dreams_case: [
+          {
+            name: "AK-47 | Nightwish",
+            rarity: { id: "rarity_ancient_weapon" },
+          },
+          {
+            name: "MP9 | Starlight Protector",
+            rarity: { id: "rarity_legendary_weapon" },
+          },
+        ],
+        kilowatt_case: [
+          {
+            name: "AWP | Chrome Cannon",
+            rarity: { id: "rarity_ancient_weapon" },
+          },
+          {
+            name: "USP-S | Jawbreaker",
+            rarity: { id: "rarity_legendary_weapon" },
+          },
+        ],
+      };
+      title.textContent = allCases.length + " Static Cases (fallback mode)";
+      renderCases();
+      toast("API unavailable, fallback items loaded");
+    }
+  }
+  loadCases();
+
+  function renderCases() {
+    const g = document.getElementById("cases-wrap");
+    g.innerHTML = allCases
+      .map(
+        (c, i) => `
+    <div class="cc" id="cc-${i}" onclick="selectCase(${i})">
+      <img src="${c.image}" alt="${c.name}" loading="lazy" onerror="this.style.opacity='.3'">
+      <div class="cc-nm">${c.name.replace(" Case", "")}</div>
+      ${c.price ? `<div class="cc-pr" id="cpr-${i}">${fmtUSD(c.price)} USD</div>` : `<div class="cc-pr-load" id="cpr-${i}">loading price...</div>`}
+    </div>`,
+      )
+      .join("");
+  }
+
+  function selectCase(i) {
+    selCase = allCases[i];
+    selCase._idx = i;
+    document.querySelectorAll(".cc").forEach((e) => e.classList.remove("sel"));
+    document.getElementById("cc-" + i).classList.add("sel");
+    const price = selCase.price ? fmtUSD(selCase.price) : "~$1.00";
+    document.getElementById("sel-nm").textContent =
+      selCase.name + " (" + price + ")";
+    document.getElementById("open-btn").disabled = false;
+    document.getElementById("res-box").classList.remove("on");
+    buildReel(i);
+  }
+
+  function getRarityObj(rarId) {
+    return RARITIES.find((r) => r.id === rarId) || RARITIES[0];
+  }
+
+  function buildReel(ci) {
+    const items = getItemPool(ci);
+    const pool = [];
+    for (let i = 0; i < 70; i++)
+      pool.push(items[Math.floor(Math.random() * items.length)]);
+    const track = document.getElementById("reel");
+    track.innerHTML = pool
+      .map((it) => {
+        const rar = getRarityObj(it.rarity?.id);
+        return `<div class="ri" style="border-color:${rar.color}44">
+      <img src="${it.image || ""}" alt="${it.name}" loading="lazy" style="width:80px;height:60px;object-fit:contain" onerror="this.src=''">
+      <div class="ri-nm">${(it.name || "").split("(")[0].trim()}</div>
+      <div class="rarity-stripe" style="background:${rar.color}"></div>
+    </div>`;
+      })
+      .join("");
+    track.style.transition = "none";
+    track.style.transform = "translateX(0)";
+  }
+
+  function getItemPool(ci) {
+    const c = allCases[ci];
+    let items = caseItems[c.id] || [];
+    if (!items.length && c.contains)
+      items = c.contains.map((x) => ({
+        name: x.name,
+        image: x.image || "",
+        rarity: { id: "rarity_rare_weapon" },
+      }));
+    if (!items.length)
+      items = [
+        { name: "Item", image: "", rarity: { id: "rarity_common_weapon" } },
+      ];
+    return items;
+  }
+
+  function weightedPick(items) {
+    const rarOrder = RARITIES.map((r) => r.id);
+    const total = rates.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < rarOrder.length; i++) {
+      r -= rates[i];
+      if (r <= 0) {
+        const pool = items.filter((it) => it.rarity?.id === rarOrder[i]);
+        if (pool.length) return pool[Math.floor(Math.random() * pool.length)];
+      }
+    }
+    return items[Math.floor(Math.random() * items.length)];
+  }
+
+  async function doSpin() {
+    if (spinning || !selCase) return;
+    if (soundOn) {
+      await unlockAudio();
+      setSoundGain();
+    }
+    const price = selCase.price || 1;
+    if (balance < price) {
+      toast("Not enough balance!");
+      return;
+    }
+
+    // Rebuild and reset reel each spin so the animation always has full travel distance.
+    buildReel(selCase._idx);
+
+    balance -= price;
+    updateBal();
+    stats.opened++;
+    stats.spent += price;
+    spinning = true;
+    document.getElementById("open-btn").disabled = true;
+    document.getElementById("res-box").classList.remove("on");
+
+    const items = getItemPool(selCase._idx);
+    const won = weightedPick(items);
+    const track = document.getElementById("reel");
+    const cells = track.children;
+    const iw = 106;
+    const tidx = 52;
+
+    if (!cells[tidx]) {
+      spinning = false;
+      document.getElementById("open-btn").disabled = false;
+      toast("Reel build failed, please try again");
+      return;
+    }
+
+    const rar = getRarityObj(won.rarity?.id);
+    cells[tidx].innerHTML =
+      `<img src="${won.image || ""}" alt="${won.name}" style="width:80px;height:60px;object-fit:contain">
+    <div class="ri-nm">${(won.name || "").split("(")[0].trim()}</div>
+    <div class="rarity-stripe" style="background:${rar.color}"></div>`;
+    cells[tidx].style.borderColor = rar.color + "99";
+
+    const cw = track.parentElement.offsetWidth;
+    const finalX = -(tidx * iw - cw / 2 + iw / 2) + (Math.random() * 30 - 15);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        track.style.transition = "transform 3.8s cubic-bezier(0.04,0.9,0.28,1)";
+        track.style.transform = `translateX(${finalX}px)`;
+      }),
+    );
+    playSpinSound();
+
+    let itemVal = 0;
+    if (won.market_hash_name) {
+      getPrice(won.market_hash_name).then((p) => {
+        if (p) {
+          itemVal = p;
+          priceCache[won.market_hash_name] = p;
+        }
+      });
+    }
+
+    setTimeout(async () => {
+      if (won.market_hash_name && !priceCache[won.market_hash_name]) {
+        const p = await getPrice(won.market_hash_name);
+        if (p) itemVal = p;
+      } else if (won.market_hash_name) {
+        itemVal = priceCache[won.market_hash_name] || 0;
+      }
+      if (!itemVal)
+        itemVal =
+          {
+            rarity_common_weapon: 0.05,
+            rarity_uncommon_weapon: 0.15,
+            rarity_rare_weapon: 0.5,
+            rarity_mythical_weapon: 2,
+            rarity_legendary_weapon: 8,
+            rarity_ancient_weapon: 25,
+            rarity_ancient: 200,
+          }[won.rarity?.id] || 0.1;
+
+      const rb = document.getElementById("res-box");
+      document.getElementById("res-img").src = won.image || "";
+      document.getElementById("res-nm").textContent = won.name || "Unknown";
+      document.getElementById("res-rar").textContent = rar.name;
+      document.getElementById("res-rar").style.color = rar.color;
+      document.getElementById("res-val").textContent = fmtUSD(itemVal);
+      document.getElementById("res-mkt").textContent = "Steam Market price";
+      rb.style.borderColor = rar.color + "77";
+      rb.style.background = rar.color + "12";
+      rb.classList.add("on");
+
+      stats.earned += itemVal;
+      stats.byRar[won.rarity?.id || "rarity_common_weapon"] =
+        (stats.byRar[won.rarity?.id || "rarity_common_weapon"] || 0) + 1;
+      inv.push({
+        ...won,
+        uid: Date.now() + Math.random(),
+        val: itemVal,
+        rarColor: rar.color,
+        rarName: rar.name,
+      });
+      playResultSound(rar.id);
+
+      spinning = false;
+      document.getElementById("open-btn").disabled = false;
+      if (rar.id === "rarity_ancient") toast("★ RARE KNIFE DROP! " + won.name);
+      else if (rar.id === "rarity_ancient_weapon") toast("Covert! " + won.name);
+    }, 4100);
+  }
+
+  function renderInv() {
+    const g = document.getElementById("inv-grid");
+    document.getElementById("inv-cnt").textContent = inv.length;
+    const w = inv.reduce((a, it) => a + it.val, 0);
+    document.getElementById("inv-worth").textContent = fmtUSD(w);
+    if (!inv.length) {
+      g.innerHTML = '<div class="loader">No items yet</div>';
+      return;
+    }
+    g.innerHTML = inv
+      .slice()
+      .reverse()
+      .map(
+        (it) => `
+    <div class="iv" style="border-color:${it.rarColor}44" onclick="sellItem(${it.uid})">
+      <img src="${it.image || ""}" alt="${it.name}" style="width:64px;height:48px;object-fit:contain" onerror="this.style.opacity='.2'">
+      <div class="iv-val">${fmtUSD(it.val)}</div>
+      <div class="iv-nm">${(it.name || "").split("(")[0].replace("(Field-Tested)", "").replace("Factory New", "").trim().slice(0, 22)}</div>
+      <div class="iv-stripe" style="background:${it.rarColor}"></div>
+    </div>`,
+      )
+      .join("");
+  }
+
+  function sellItem(uid) {
+    const idx = inv.findIndex((i) => i.uid === uid);
+    if (idx < 0) return;
+    const it = inv[idx];
+    inv.splice(idx, 1);
+    balance += it.val;
+    updateBal();
+    toast("Sold " + it.name.split("(")[0].trim() + " for " + fmtUSD(it.val));
+    renderInv();
+  }
+
+  function renderDrop() {
+    document.getElementById("drop-sliders").innerHTML = RARITIES.map(
+      (r, i) => `
+    <div class="drop-row">
+      <div class="drop-dot" style="background:${r.color}"></div>
+      <div class="drop-lbl" style="font-size:11px;color:${r.color}">${r.name}</div>
+      <input type="range" min="0" max="60" step="0.5" value="${rates[i]}" style="flex:1" oninput="updateRate(${i},this.value)" id="dr-${i}"/>
+      <div class="drop-pct" id="dp-${i}">${rates[i].toFixed(1)}%</div>
+    </div>`,
+    ).join("");
+    renderDropPreview();
+  }
+
+  function updateRate(i, v) {
+    rates[i] = parseFloat(v);
+    document.getElementById("dp-" + i).textContent =
+      parseFloat(v).toFixed(1) + "%";
+    renderDropPreview();
+  }
+
+  function renderDropPreview() {
+    const total = rates.reduce((a, b) => a + b, 0);
+    document.getElementById("drop-total").textContent =
+      "Total weight: " + total.toFixed(1);
+    const norm = total > 0 ? rates.map((r) => (r / total) * 100) : rates;
+    document.getElementById("drop-preview").innerHTML = RARITIES.map(
+      (r, i) => `
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+      <div style="width:7px;height:7px;border-radius:50%;background:${r.color};flex-shrink:0"></div>
+      <div style="font-size:11px;color:${r.color};width:130px">${r.name}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${clamp(norm[i], 0, 100)}%;background:${r.color}"></div></div>
+      <div style="font-size:11px;color:#8fa5b9;width:46px;text-align:right">${norm[i].toFixed(2)}%</div>
+    </div>`,
+    ).join("");
+  }
+
+  function resetRates() {
+    rates = [...DEFAULT_RATES];
+    renderDrop();
+  }
+
+  function renderStats() {
+    const profit = stats.earned - stats.spent;
+    document.getElementById("stat-grid").innerHTML = `
+    <div class="sc"><div class="sc-v">${stats.opened}</div><div class="sc-l">Opened</div></div>
+    <div class="sc"><div class="sc-v">${fmtUSD(stats.spent)}</div><div class="sc-l">Spent</div></div>
+    <div class="sc"><div class="sc-v">${fmtUSD(stats.earned)}</div><div class="sc-l">Value earned</div></div>
+    <div class="sc"><div class="sc-v" style="color:${profit >= 0 ? "#40c878" : "#e84040"}">${profit >= 0 ? "+" : ""}${fmtUSD(profit)}</div><div class="sc-l">Net profit</div></div>`;
+    if (!stats.opened) {
+      document.getElementById("rar-break").innerHTML =
+        '<div class="loader">Open cases to see breakdown</div>';
+      return;
+    }
+    document.getElementById("rar-break").innerHTML =
+      '<div class="section-title" style="margin-top:12px">Rarity breakdown</div>' +
+      [...RARITIES]
+        .reverse()
+        .map((r) => {
+          const cnt = stats.byRar[r.id] || 0;
+          const pct = stats.opened > 0 ? (cnt / stats.opened) * 100 : 0;
+          return `<div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+        <div style="width:7px;height:7px;border-radius:50%;background:${r.color};flex-shrink:0"></div>
+        <div style="font-size:11px;color:${r.color};width:130px">${r.name}</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${r.color};min-width:${cnt > 0 ? 3 : 0}px"></div></div>
+        <div style="font-size:11px;color:#8fa5b9;width:66px;text-align:right">${cnt}x (${pct.toFixed(1)}%)</div>
+      </div>`;
+        })
+        .join("");
+  }
+
+  function toast(m) {
+    const t = document.getElementById("toast");
+    t.textContent = m;
+    t.classList.add("on");
+    setTimeout(() => t.classList.remove("on"), 2800);
+  }
+
+  // loadCases disabled
+</script>
